@@ -12,7 +12,7 @@ You should remove this pod's CPU limit entirely. This is safe as long as other p
 ## Why removing the CPU limit is recommended
 [Kubernetes maintainers like Tim Hockin recommend not using CPU limits at all](https://twitter.com/thockin/status/1134193838841401345) so that pods are free to use spare CPU instead of letting the CPU stay idle.
 
-Contrary to common belief, [even if you remove this pod's CPU limit, other pods are still guaranteed the CPU they requested)](https://github.com/kubernetes/community/blob/master/contributors/design-proposals/node/resource-qos.md#compressible-resource-guarantees). The CPU limit only effects how _spare_ CPU is distributed.
+Contrary to common belief, [even if you remove this pod's CPU limit, other pods are still guaranteed the CPU they requested](https://github.com/kubernetes/community/blob/master/contributors/design-proposals/node/resource-qos.md#compressible-resource-guarantees). The CPU limit only effects how _spare_ CPU is distributed.
 
 ## Additional reading
 * https://github.com/kubernetes/community/blob/master/contributors/design-proposals/node/resource-qos.md#compressible-resource-guarantees
