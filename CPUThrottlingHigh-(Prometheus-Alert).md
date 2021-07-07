@@ -2,7 +2,7 @@
 A pod is CPU throttled. It wanted to use the CPU and was blocked due to the pod's CPU limit.
 
 ## [Why CPU throttling can occur despite low CPU usage](#low-cpu)
-Imagine a pod with a CPU limit of 100m which is equivalent to 1/10th of vCPU. The pod does nothing for 10 minutes. Then it uses the CPU nonstop for 200ms. The usage during the burst is equivalent to 200m which is 100% of the CPU during that 200ms period. The pod is over it's limit and will be throttled. On the other hand, the pod used only 1vCPU for 200ms out of 10 minute period so the average CPU usage will be incredibly low.
+Imagine a pod with a CPU limit of 100m which is equivalent to 1/10th of vCPU. The pod does nothing for 10 minutes. Then it uses the CPU nonstop for 200ms. The usage during the burst is is 100% of the CPU during that 200ms period. The pod is over it's limit and will be throttled. On the other hand, the pod used only 1vCPU for 200ms out of 10 minute period so the average CPU usage will be incredibly low.
 
 Disclaimer: the real calculation for throttling is actualy more complex, but the same principle applies.
 
