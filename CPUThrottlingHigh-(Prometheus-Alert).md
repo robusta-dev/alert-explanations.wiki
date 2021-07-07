@@ -9,7 +9,7 @@ Disclaimer: the real calculation for throttling is actualy more complex, but the
 # Recommended remediation
 You should remove this pod's CPU limit entirely. This is safe as long as all your pods have somewhat-accurate CPU requests including this pod.
 
-## [When removing the CPU limit is recommended](#remove-limits)
+## When removing the CPU limit is recommended  <sup><sup><sub><a name="no-limits" href="#no-limits">permalink</a></sub></sup></sup> 
 As long as your pod has a CPU request, [Kubernetes maintainers like Tim Hockin recommend not using limits at all](https://twitter.com/thockin/status/1134193838841401345). This way pods are free to use spare CPU instead of letting the CPU stay idle.
 
 Contrary to common belief, [even if you remove this pod's CPU limit, other pods are still guaranteed the CPU they requested](https://github.com/kubernetes/community/blob/master/contributors/design-proposals/node/resource-qos.md#compressible-resource-guarantees). The CPU limit only effects how _spare_ CPU is distributed.
