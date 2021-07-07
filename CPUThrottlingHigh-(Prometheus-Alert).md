@@ -7,12 +7,15 @@ Imagine a pod with a CPU limit of 1000m which is equivalent to one vCPU. The pod
 Disclaimer: the real calculation for throttling is actualy more complex, but the same principle applies.
 
 # Recommended remediation
-You should remove this pod's CPU limit entirely. This is safe as long as other pods have somewhat-accurate CPU requests
+You should remove this pod's CPU limit entirely. This is safe as long as all your pods have somewhat-accurate CPU requests including this pod.
 
-## [Why removing the CPU limit is recommended](#remove-limits)
-[Kubernetes maintainers like Tim Hockin recommend not using CPU limits at all](https://twitter.com/thockin/status/1134193838841401345) so that pods are free to use spare CPU instead of letting the CPU stay idle.
+## [When removing the CPU limit is recommended](#remove-limits)
+As long as your pod has a CPU request, [Kubernetes maintainers like Tim Hockin recommend not using limits at all](https://twitter.com/thockin/status/1134193838841401345). This way pods are free to use spare CPU instead of letting the CPU stay idle.
 
 Contrary to common belief, [even if you remove this pod's CPU limit, other pods are still guaranteed the CPU they requested](https://github.com/kubernetes/community/blob/master/contributors/design-proposals/node/resource-qos.md#compressible-resource-guarantees). The CPU limit only effects how _spare_ CPU is distributed.
+
+## [When removing the CPU limit is *not* recommended](#dont-remove-limits)
+Don't remove the limit if other pods on the node have no CPU request or have CPU requests far below their actual usage. In that scenario, those pods are living off the node's spare CPU. Removing the limit will let the alerting pod use up that spare CPU capacity.
 
 ## Additional reading
 * https://github.com/kubernetes/community/blob/master/contributors/design-proposals/node/resource-qos.md#compressible-resource-guarantees
