@@ -18,7 +18,7 @@ Contrary to common belief, [even if you remove this pod's CPU limit, other pods 
 Don't remove the limit if other pods on the node have no CPU request or have CPU requests far below their actual usage. In that scenario, those pods are living off the node's spare CPU. Removing the limit will let the alerting pod use up that spare CPU capacity.
 
 ## Remediating this alert without removing limits
-If you prefer not to remove a pod's CPU limit, you can increase the limit instead. This will prevent CPU throttling by giving the pod more access to spare CPU. Alternatively, you can increase the alert threshold which will ignore the fact that the pod is occasionally starved for CPU.
+If you prefer not to remove a pod's CPU limit, you can increase the limit instead. This will prevent CPU throttling by giving the pod more access to spare CPU. Alternatively, you can increase the alert threshold if you don't care if the pod is somewhat starved for CPU.
 
 ## Additional reading
 * https://github.com/kubernetes/community/blob/master/contributors/design-proposals/node/resource-qos.md#compressible-resource-guarantees
