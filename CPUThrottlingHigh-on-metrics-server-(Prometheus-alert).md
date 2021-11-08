@@ -2,10 +2,10 @@
 This is a special case of the [general CPUThrottlingHigh alert](https://github.com/robusta-dev/alert-explanations/wiki/CPUThrottlingHigh-(Prometheus-Alert)). This page only deals with occurences of the alert on the metrics-server deployment. When the alert occurs elsewhere, see the general case.
 
 # Alert explanation
-The default CPU limits for metrics-server are too low resulting in CPU starvation. This is a real issue which should be fixed by increasing the CPU limits. 
+The default CPU limits for metrics-server are too low resulting in CPU starvation. This is a real issue which should be fixed by increasing the CPU limits, however CPU limits cannot be increased for metrics-server the normal. (metrics-server dynamically updates its CPU limits using [Kubernetes addon-resizer](https://github.com/kubernetes/autoscaler/blob/master/addon-resizer/README.md).)
 
 # Recommended Remediation
-metrics-server does **not** respect normal CPU limits and therefore you cannot fix this alert by raising CPU limits the normal way. metrics-server dynamically updates its CPU limits using the [official Kubernetes addon-resizer](https://github.com/kubernetes/autoscaler/blob/master/addon-resizer/README.md). To fix this issue, raise the `--cpu` parameter in the command line for the `metrics-server-nanny` container. See line in bold below.
+**metrics-server does not respect normal CPU limits**. To fix this issue, raise the `--cpu` parameter in the command line for the `metrics-server-nanny` container. See line in bold below.
 
 <pre><code>
 apiVersion: apps/v1
