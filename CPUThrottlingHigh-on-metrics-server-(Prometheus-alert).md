@@ -5,7 +5,7 @@ This is a special case of the [general CPUThrottlingHigh alert](https://github.c
 The default CPU limits for metrics-server are too low resulting in CPU starvation. This is a real issue which should be fixed by increasing the CPU limits, however CPU limits cannot be increased for metrics-server the normal. (metrics-server dynamically updates its CPU limits using [Kubernetes addon-resizer](https://github.com/kubernetes/autoscaler/blob/master/addon-resizer/README.md).)
 
 # Recommended Remediation
-**metrics-server does not respect normal CPU limits**. To fix this issue, raise the `--cpu` parameter in the command line for the `metrics-server-nanny` container. See line in bold below.
+**metrics-server does not respect normal CPU limits**. To fix this issue, increase the `--cpu` parameter for the `metrics-server-nanny` container. See line in bold below. A good value for most clusters is 100m.
 
 <pre><code>
 apiVersion: apps/v1
