@@ -1,5 +1,5 @@
 # Disambiguation
-This is a special case of the [general CPUThrottlingHigh alert](https://github.com/robusta-dev/alert-explanations/wiki/CPUThrottlingHigh-(Prometheus-Alert)) on the GKE metrics-server deployment. When the alert occurs elsewhere, see the general case.
+This is a special case of the [general CPUThrottlingHigh alert](https://github.com/robusta-dev/alert-explanations/wiki/CPUThrottlingHigh-(Prometheus-Alert)) on the metrics-server deployment. When the alert occurs elsewhere, see the general case.
 
 # Alert explanation
 [The default CPU limits for metrics-server are too low resulting in CPU starvation.](https://github.com/kubernetes/autoscaler/issues/4141) When possible, this should be fixed so your cluster 
