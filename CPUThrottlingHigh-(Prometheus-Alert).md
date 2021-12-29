@@ -21,6 +21,9 @@ Don't remove the limit if other pods on the node have no CPU request or have CPU
 ## Remediating this alert without removing limits
 If you prefer not to remove a pod's CPU limit, you can increase the limit instead. This will prevent CPU throttling by giving the pod more access to spare CPU. Alternatively, you can increase the alert threshold if you don't care if the pod is somewhat starved for CPU.
 
+## Automating this alert
+If you use [Robusta](https://docs.robusta.dev/master/), this alert is analyzed out of the box. Robusta will give you the same conclusion you would reach by reading this page and analyzing it yourself.
+
 ## Additional reading
 * https://github.com/kubernetes/community/blob/master/contributors/design-proposals/node/resource-qos.md#compressible-resource-guarantees
 * https://www.cockroachlabs.com/docs/stable/kubernetes-performance.html#resource-requests-and-limits
