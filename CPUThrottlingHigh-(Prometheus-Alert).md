@@ -20,7 +20,9 @@ Contrary to common belief, [even if you remove this pod's CPU limit, other pods 
 The recommended strategy to prevent one pod from using up the entire CPU is **not** to use limits, but rather to give each pod a proper request. Even without limits, a pod can never use up CPU that another pod requested and needs.
 
 ## Remediating this alert without removing limits
-If you prefer not to remove a pod's CPU limit, you can increase the pod's CPU limit instead. This will prevent CPU throttling by giving the pod more access to spare CPU. Alternatively, you can increase the alert's threshold if you don't care if the pod is somewhat starved for CPU.
+If you prefer not to remove the limit, you can increase it instead. This will reduce CPU throttling by giving the pod more access to spare CPU.
+
+Alternatively, you can increase the alert's threshold if you just don't care and want the alert to stop firing. The pod will remain throttled which is not ideal.
 
 ## Automating this alert
 If you use [Robusta](https://docs.robusta.dev/master/), this alert is analyzed out of the box. Robusta will give you the same conclusion you would reach by reading this page and analyzing it yourself.
