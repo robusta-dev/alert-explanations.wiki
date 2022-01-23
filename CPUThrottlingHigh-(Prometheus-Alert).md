@@ -25,7 +25,7 @@ If you prefer not to remove the limit, you can increase it instead. This will re
 Alternatively, you can increase the alert's threshold if you just don't care and want the alert to stop firing. The pod will remain throttled which is not ideal.
 
 ## Saving Time
-We research alerts for you to save time, but sometimes the correct solution depends on variables inside your environment. Install our open source project, [Robusta](https://docs.robusta.dev/master/), to automatically see the right advice for your environment. Robusta runs checks on your environment and gives you the bottom-line along with a button to apply a fix.
+We research alerts for you to save time, but sometimes the correct solution depends on factors inside your environment. Install our open source project, [Robusta](https://docs.robusta.dev/master/), to automatically see the right advice for your environment. Robusta runs checks on your environment and gives you the bottom-line along with a button to apply a fix.
 
 ## Additional reading
 * https://github.com/kubernetes/community/blob/master/contributors/design-proposals/node/resource-qos.md#compressible-resource-guarantees
