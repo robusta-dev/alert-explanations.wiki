@@ -8,7 +8,8 @@ A pod is CPU throttled. It wanted to use the CPU and was blocked due to the pod'
 Imagine a pod with a CPU limit of 100m which is equivalent to 1/10 vCPU. The pod does nothing for 10 minutes. Then it uses the CPU nonstop for 200ms. The usage during the burst is equivalent to 2/10 vCPU, hence the pod is over it's limit and will be throttled. On the other hand, the average CPU usage will be incredibly low. The burst is so small (200 milliseconds) that it wont show up in any graphs.
 
 # Recommended remediation
-You should remove this pod's **CPU limit** entirely and make sure you have a **CPU request** set.
+1. Remove this pod's **CPU limit** entirely
+2. Make sure you have a **CPU request** set, preferably a relatively accurate one
 
 ## Explanation
 As long as your pod has a CPU request, [Kubernetes maintainers like Tim Hockin recommend not using limits at all](https://twitter.com/thockin/status/1134193838841401345). This way pods are free to use spare CPU instead of letting the CPU stay idle.
