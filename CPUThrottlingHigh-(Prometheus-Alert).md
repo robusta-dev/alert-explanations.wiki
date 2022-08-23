@@ -13,9 +13,11 @@ Imagine a pod with a CPU limit of 100m which is equivalent to 1/10 vCPU. The pod
 3. If you still have CPU throttling, raise the CPU request.
 
 ## Why you don't need CPU limits
-As long as your pod has a CPU request, [Kubernetes maintainers like Tim Hockin recommend not using limits at all](https://twitter.com/thockin/status/1134193838841401345). This way pods are free to use spare CPU instead of letting the CPU stay idle.
+As long as your other pods have a CPU request, [Kubernetes maintainers like Tim Hockin recommend not using limits at all](https://twitter.com/thockin/status/1134193838841401345). This way pods are free to use spare CPU instead of letting the CPU stay idle.
 
 Contrary to common belief, [even if you remove this pod's CPU limit, other pods are still guaranteed the CPU they requested](https://github.com/kubernetes/design-proposals-archive/blob/8da1442ea29adccea40693357d04727127e045ed/node/resource-qos.md#compressible-resource-guaranteess). The CPU limit only effects how _spare_ CPU is distributed.
+
+[We wrote a full blog post on CPU throttling and why it's safe to remove limits.](https://home.robusta.dev/blog/stop-using-cpu-limits/)
 
 ## Dealing with noisy neighbors without limits
 The recommended strategy to prevent one pod from using up the entire CPU is **not** to use limits, but rather to give each pod a proper request. Even without limits, a pod can never use up CPU that another pod requested and needs.
